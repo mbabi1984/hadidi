@@ -1,4 +1,4 @@
-const CACHE='tamareeni-v7-2026-11-08';
+const CACHE='tamareeni-v8-front-back';
 const ASSETS=['./','./index.html','./styles.css','./app.js','./data.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));

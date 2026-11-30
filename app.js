@@ -2,7 +2,7 @@ import {defaultProgram, references, weekdays} from './data.js';
 
 const KEY='tamareeni.pwa.v2';
 const clone=x=>JSON.parse(JSON.stringify(x));
-const newState=()=>({version:2,programRevision:5,program:clone(defaultProgram),active:null,history:[],metrics:[],cardio:[],settings:{restSeconds:90,autoRest:true}});
+const newState=()=>({version:2,programRevision:6,program:clone(defaultProgram),active:null,history:[],metrics:[],cardio:[],settings:{restSeconds:90,autoRest:true}});
 const html=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=0)=>Number.isFinite(Number(n))?Number(n).toLocaleString('en-US',{maximumFractionDigits:d}):'0';
 const pad=n=>String(n).padStart(2,'0');
@@ -18,46 +18,12 @@ const volume=s=>s.exercises.reduce((a,e)=>a+completed(e).reduce((sum,set)=>sum+N
 const alertText=(v)=>toast(v);
 let db;
 try{const saved=JSON.parse(localStorage.getItem(KEY));db=saved?.version===2&&Array.isArray(saved.program)&&Array.isArray(saved.history)?saved:newState();}catch{db=newState();}
-// Update only exercises with unchanged old defaults; retain custom edits, session drafts and history.
 function migrateProgram(state){
-  const revision=state.programRevision||0;
-  const replace=(routineId,oldId,oldEnglish,newId,newArabic,newEnglish,options={})=>{
-    const routine=state.program.find(r=>r.id===routineId);
-    const ex=routine?.exercises.find(x=>x.id===oldId&&x.en===oldEnglish);
-    if(ex)Object.assign(ex,{id:newId,ar:newArabic,en:newEnglish,...options});
-  };
-  if(revision<3){
-    replace('upper-a','triceps_pushdown','Triceps Pushdown','triceps_machine','ترايسبس جهاز','Triceps Machine');
-    replace('upper-a','biceps_curl','Cable Biceps Curl','biceps_machine','بايسبس كيرل جهاز','Biceps Curl Machine',{tip:'مرجع الكيبل السابق لا ينطبق على الجهاز الجديد.'});
-    replace('upper-b','hammer_curl','Hammer Curl','hammer_dumbbell','هامر كيرل دامبل','Dumbbell Hammer Curl',{weightMultiplier:2,tip:'سجّل وزن الدمبل الواحد لكل يد. الحجم التدريبي يُحسب لليدين معًا.'});
-    replace('upper-b','triceps_machine','Triceps Machine','triceps_overhead','تمديد ترايسبس فوق الرأس كيبل','Overhead Cable Triceps Extension',{tip:'خفّف الوزن أو غيّر التمرين عند ألم الكتف.'});
+  if ((state.programRevision || 0) < 6) {
+    state.previousProgram = clone(state.program);
+    state.program = clone(defaultProgram);
+    state.programRevision = 6;
   }
-  if(revision<4){
-    const lower=state.program.find(r=>r.id==='lower-a');
-    const core=lower?.exercises.find(x=>x.id==='pallof_press'&&x.en==='Cable Pallof Press'&&x.sets===2&&x.min===10&&x.max===12);
-    if(core)Object.assign(core,{id:'ab_crunch_machine',ar:'كرنش البطن (جهاز)',en:'Abdominal Crunch Machine',sets:3,min:10,max:15,tip:'تحكم بثني البطن دون ألم في أسفل الظهر.'});
-  }
-  if(revision<5){
-    // Balance workout days, but change the set count only on old default presets.
-    for(const [routineId,exId,oldSets] of [['upper-a','seated_row',3],['upper-a','biceps_machine',3],['upper-b','straight_arm',3]]){
-      const routine=state.program.find(r=>r.id===routineId);
-      const ex=routine?.exercises.find(e=>e.id===exId&&e.sets===oldSets);
-      if(ex)ex.sets=2;
-    }
-    // Migrate forearm work off the upper days to the ends of lower days.
-    for(const [oldRoutineId,newRoutineId,exId] of [['upper-a','lower-a','wrist_curl'],['upper-b','lower-b','reverse_wrist_curl']]){
-      const oldRoutine=state.program.find(r=>r.id===oldRoutineId);
-      const newRoutine=state.program.find(r=>r.id===newRoutineId);
-      if(!newRoutine)continue;
-      const oldIndex=oldRoutine?.exercises.findIndex(x=>x.id===exId)??-1;
-      const moved=oldIndex>=0?oldRoutine.exercises.splice(oldIndex,1)[0]:null;
-      if(!newRoutine.exercises.some(e=>e.id===exId)){
-        const fresh=defaultProgram.find(r=>r.id===newRoutineId)?.exercises.find(e=>e.id===exId);
-        if(moved||fresh)newRoutine.exercises.push(moved||clone(fresh));
-      }
-    }
-  }
-  state.programRevision=5;
 }
 migrateProgram(db);
 try{localStorage.setItem(KEY,JSON.stringify(db));}catch{}
@@ -90,16 +56,19 @@ function render(){
   updateTimers();
 }
 function renderHome(){
-  const suggestion=todayRoutine();const last=[...db.history].sort((a,b)=>Date.parse(b.endedAt)-Date.parse(a.endedAt))[0];
-  const total=db.history.length,weekStart=new Date();weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+1)%7));weekStart.setHours(0,0,0,0);
-  const thisWeek=db.history.filter(s=>Date.parse(s.endedAt)>=weekStart.getTime()).length;
-  return `<div class="eyebrow">4-DAY UPPER / LOWER</div><h1 class="h1">جاهز لتمرينك؟</h1><p class="sub">جدولك الشخصي مع حفظ تلقائي للأوزان والعدات. كل حصة تسجلها تصير مرجع للحصة اللي بعدها.</p>
-  ${db.active?`<div class="card hero"><div class="flex between"><span class="pill accent">● حصة قيد التنفيذ</span><span class="muted small">${dateLabel(db.active.startedAt)}</span></div><h2>${html(db.active.name)}</h2><p class="sub">${sessionSets(db.active)} / ${targetSets(db.active)} جولات مكتملة</p><div class="progress-line"><span style="width:${targetSets(db.active)?100*sessionSets(db.active)/targetSets(db.active):0}%"></span></div><button class="btn primary full mt" data-action="resume">أكمل تمرينك ←</button></div>`:''}
-  <div class="card"><div class="flex between mb"><strong>أسبوعك الرياضي</strong><span class="pill">اليوم: ${weekdays[new Date().getDay()]}</span></div><div class="daily">${[6,0,1,2,3,4,5].map(d=>{const r=db.program.find(x=>x.day===d);return `<div class="day ${new Date().getDay()===d?'today':''}"><span class="tiny">${weekdays[d].slice(0,3)}</span><b>${r?html(r.name):d===1||d===5?'كارديو':'راحة'}</b></div>`}).join('')}</div>${suggestion?`<p class="small muted mt">مقترح اليوم: <strong style="color:var(--accent)">${html(suggestion.name)}</strong></p>`:'<p class="small muted mt">يوم للمشي أو الكارديو أو الراحة حسب جدولك.</p>'}</div>
-  <div class="stat-grid mb"><div class="stat"><strong>${total}</strong><span>حصة محفوظة</span></div><div class="stat"><strong>${thisWeek}</strong><span>حصص هذا الأسبوع</span></div><div class="stat"><strong>${last?fmt(volume(last)/1000,1):'0'}</strong><span>طن في آخر حصة</span></div></div>
-  <h2 class="section-title">اختر يوم التمرين</h2><div class="routine-grid">${db.program.map(r=>`<section class="card routine-card"><div><span class="tag">${html(r.english)}</span><h3>${html(r.name)}</h3><p>${html(r.focus)} • ${r.exercises.reduce((sum,ex)=>sum+ex.sets,0)} جولة مخططة</p></div><button class="btn ${suggestion?.id===r.id?'primary':'blue'}" data-action="start" data-id="${html(r.id)}">${suggestion?.id===r.id?'ابدأ تمرين اليوم':'ابدأ'}</button></section>`).join('')}</div>
-  ${last?`<h2 class="section-title">آخر حصة محفوظة</h2><div class="card history-item"><div><h3>${html(last.name)} <span class="pill">${dateLabel(last.endedAt)}</span></h3><p>${sessionSets(last)} جولة • ${durLabel(Date.parse(last.endedAt)-Date.parse(last.startedAt))} • ${fmt(volume(last))} كغ حجم</p></div><button class="btn sm" data-action="view-session" data-id="${html(last.id)}">التفاصيل</button></div>`:''}
-  <p class="small muted">الأوزان المرجعية المسبقة مأخوذة من سجلاتك الأخيرة وليست حصصًا مُضافة للسجل. تستطيع تعديل أي وزن أو تمرين.</p>`;
+  const today = todayRoutine();
+  const active = db.active;
+  const title = active ? 'حصتك الحالية' : 'حصة اليوم';
+  const action = active ? '<button class="btn primary full mt" data-action="resume">كمّل الحصة</button>'
+    : today ? `<button class="btn primary full mt" data-action="start" data-id="${html(today.id)}">ابدأ الحصة</button>` : '';
+  return `<h1 class="h1">${title}</h1>
+    <section class="card"><span class="small muted">${weekdays[new Date().getDay()]}</span>
+      <h2>${html(active?.name || today?.name || 'يوم راحة')}</h2>
+      ${active ? `<p>${sessionSets(active)} من ${targetSets(active)} جولة</p>` : today ? `<p class="sub">${html(today.focus)}</p>` : ''}
+      ${action}</section>
+    <h2 class="section-title">جدولي الأسبوعي</h2>
+    ${db.program.map(r => `<section class="card flex between"><div><span class="small muted">${weekdays[r.day]}</span>
+      <h3>${html(r.name)}</h3></div><button class="btn" data-action="start" data-id="${html(r.id)}">ابدأ</button></section>`).join('')}`;
 }
 function lastHtml(ex){const last=baseline(ex.id);if(!last)return `<div class="last-record">لم يُسجَّل أداء سابق لهذا التمرين على نفس الجهاز. ابدأ بوزن مناسب.</div>`;
   const s=last.entries.map(([w,reps])=>`${fmt(w,1)} كغ × ${reps}`).join(' | ');
@@ -193,7 +162,7 @@ function renderEditor(){return `<div class="flex between mb"><button class="btn 
   ${db.program.map((r,ri)=>`<article class="card"><div class="flex between"><h2 class="section-title" style="margin:0">${html(r.name)}</h2><span class="pill">${r.exercises.length} تمارين</span></div><p class="small muted">${html(r.focus)}</p>
   ${r.exercises.map((x,ei)=>`<div class="edit-ex"><div style="flex:1;min-width:0"><div class="name">${html(x.ar)}</div><div class="tiny muted">${html(x.en)}</div><div class="tiny muted">${x.sets} جولات • ${x.min}–${x.max} عدة</div></div><div class="controls"><button class="round-btn" title="أعلى" aria-label="رفع التمرين" data-action="move-ex" data-ri="${ri}" data-ei="${ei}" data-dir="-1" ${ei===0?'disabled':''}>↑</button><button class="round-btn" title="أسفل" aria-label="خفض التمرين" data-action="move-ex" data-ri="${ri}" data-ei="${ei}" data-dir="1" ${ei===r.exercises.length-1?'disabled':''}>↓</button><button class="round-btn" title="تعديل" aria-label="تعديل التمرين" data-action="edit-ex" data-ri="${ri}" data-ei="${ei}">✎</button><button class="round-btn" title="حذف" aria-label="حذف التمرين" data-action="remove-ex-prompt" data-ri="${ri}" data-ei="${ei}">×</button></div></div>`).join('')}
   <button class="btn sm blue full mt" data-action="add-ex" data-ri="${ri}">+ أضف تمرينًا</button></article>`).join('')}
-  <button class="btn ghost full" data-action="reset-program-prompt">استعادة الجدول الأصلي</button>`;}
+  <button class="btn ghost full" data-action="reset-program-prompt">استعادة الجدول الأصلي</button>${db.previousProgram ? '<button class="btn ghost full mt" data-action="swap-program">التبديل إلى جدولي السابق</button>' : ''}`;}
 function startRoutine(id){const r=getRoutine(id);if(!r)return;if(db.active){showConfirm('لديك حصة غير منتهية', 'يجب إنهاء الحصة الحالية أو إلغاؤها قبل بدء حصة جديدة. هل تريد إلغاء الحصة الحالية؟','replace-draft',`data-id="${html(id)}"`);return;}
   db.active={routineId:r.id,name:r.name,focus:r.focus,startedAt:new Date().toISOString(),note:'',exercises:r.exercises.map(x=>{const last=baseline(x.id)?.entries||[];return {...clone(x),note:'',sets:Array.from({length:x.sets},(_,i)=>({weight:last[i]?.[0]??last.at(-1)?.[0]??'',reps:'',done:false}))};})};persist();navigate('session');}
 function updateLive(){if(!db.active)return;const done=sessionSets(db.active),total=targetSets(db.active);const p=document.getElementById('live-progress'),v=document.getElementById('live-volume'),b=document.getElementById('live-progress-bar');if(p)p.textContent=`${done} / ${total} جولة`;if(v)v.textContent=`حجم ${fmt(volume(db.active))} كغ`;if(b)b.style.width=(total?100*done/total:0)+'%';}
@@ -231,6 +200,9 @@ document.addEventListener('click',event=>{
     case 'go-home':navigate('home');break;
     case 'go-settings':navigate('settings');break;
     case 'close-modal':closeModal();break;
+    case 'swap-program':
+      [db.program, db.previousProgram] = [db.previousProgram, db.program];
+      persist(); navigate('home'); break;
     case 'start':startRoutine(id);break;
     case 'resume':navigate('session');break;
     case 'replace-draft':closeModal();db.active=null;restEnd=0;persist();startRoutine(id);break;
@@ -265,7 +237,7 @@ document.addEventListener('click',event=>{
     case 'save-ex-add':{const data=readExFields();if(!data)break;db.program[ri].exercises.push({id:'custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,5),...data});persist();closeModal();render();break;}
     case 'remove-ex-prompt':showConfirm('حذف التمرين من الجدول؟','لن يتأثر سجل التمارين السابقة.','remove-ex-confirm',`data-ri="${ri}" data-ei="${ei}"`);break;
     case 'remove-ex-confirm':db.program[ri].exercises.splice(ei,1);persist();closeModal();render();break;
-    case 'reset-program-prompt':showConfirm('استعادة الجدول الأصلي؟','ستتم إعادة تمارين Upper/Lower الأربعة إلى الوضع الافتراضي. محفوظات التمرين ستبقى.','reset-program-confirm');break;
+    case 'reset-program-prompt':showConfirm('استعادة الجدول الأصلي؟','سيتم تحميل جدول الأمامي والخلفي. محفوظات التمرين ستبقى.','reset-program-confirm');break;
     case 'reset-program-confirm':db.program=clone(defaultProgram);persist();closeModal();render();toast('تمت استعادة البرنامج الأصلي');break;
     case 'install':if(installPrompt){installPrompt.prompt();void installPrompt.userChoice.then(()=>installPrompt=null);}else installHelp();break;
   }
