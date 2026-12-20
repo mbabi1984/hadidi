@@ -17,14 +17,14 @@
 
 ## الجدول المعتمد — الإصدار 7 (20 ديسمبر 2026)
 
-**القاعدة: تمرين واحد لكل عضلة في اليوم، وكل عضلة رئيسية مرتين في الأسبوع.** الاستثناء هو خلفي A: السحب العلوي للظهر العريض، والسحب بدعم الصدر لأعلى ومنتصف الظهر.
+**القاعدة: كل عضلة رئيسية مرتين في الأسبوع، ولا يجتمع تمرينان في اليوم إلا إذا اختلفت الحركة (ضغط وفراشة، أو سحب علوي وسحب جالس).**
 
-- **خلفي A (السبت): 18 جولة** — Lat Pulldown 3×8–12؛ Glute Bridge 3×8–12؛ Chest-Supported Row 3×8–12؛ Seated Leg Curl 3×10–15؛ Reverse Pec Deck 2×12–20؛ Triceps Pushdown 2×10–15؛ Standing Calf Raise 2×10–15.
-- **أمامي A (الأحد): 17 جولة** — Chest Press 4×8–12؛ Leg Press 4×10–15؛ Cable Lateral Raise 3×12–20؛ Cable Biceps Curl 3×10–15؛ Abdominal Crunch Machine 3×12–15.
-- **خلفي B (الثلاثاء): 18 جولة** — Close-Grip Seated Row 4×8–12؛ Seated Leg Curl 3×10–15؛ Face Pull 3×15–20؛ Back Extension 2×10–15؛ Hip Abductor 2×12–20؛ Overhead Cable Triceps Extension 2×10–15؛ Seated Calf Raise 2×12–15.
-- **أمامي B (الخميس): 17 جولة** — Incline Chest Press 4×8–12؛ Leg Extension 4×10–15؛ Cable Lateral Raise 3×12–20؛ Hip Adductor 2×12–15؛ Rope Hammer Curl 2×10–15؛ Cable Pallof Press 2×10–12 لكل جهة.
+- **خلفي A (السبت): 17 جولة** — Lat Pulldown 3×8–12؛ Glute Bridge 3×8–12؛ Chest-Supported Row 2×8–12؛ Seated Leg Curl 3×10–15؛ Reverse Pec Deck 2×12–20؛ Triceps Pushdown 2×10–15؛ Standing Calf Raise 2×10–15.
+- **أمامي A (الأحد): 18 جولة** — Chest Press 3×8–12؛ Leg Press 4×10–15؛ Pec Fly 3×10–15؛ Cable Lateral Raise 3×12–20؛ Cable Biceps Curl 2×10–15؛ Abdominal Crunch Machine 3×12–15.
+- **خلفي B (الثلاثاء): 17 جولة** — Close-Grip Seated Row 3×8–12؛ Seated Leg Curl 3×10–15؛ Lat Pulldown 2×8–12؛ Face Pull 3×15–20؛ Back Extension 2×10–15؛ Overhead Cable Triceps Extension 2×10–15؛ Seated Calf Raise 2×12–15.
+- **أمامي B (الخميس): 19 جولة** — Incline Chest Press 4×8–12؛ Leg Extension 4×10–15؛ Cable Lateral Raise 3×12–20؛ Hip Adductor 2×12–15؛ Hip Abductor 2×12–20؛ Rope Hammer Curl 2×10–15؛ Cable Pallof Press 2×10–12 لكل جهة.
 
-**المجموع:** 70 جولة في الأسبوع.
+**المجموع:** 71 جولة في الأسبوع.
 
 **تحديث تلقائي:** عند فتح التطبيق يُستبدل الجدول بالإصدار 7، وتبقى الحصص السابقة والقياسات والحصة المفتوحة كما هي. للرجوع إلى الجدول الذي كان على جهازك: الإعدادات ← تعديل البرنامج والتمارين ← التبديل إلى جدولي السابق.
 
