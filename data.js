@@ -1,39 +1,38 @@
 export const defaultProgram = [
-  { id: "back-a", name: "خلفي A", english: "Posterior A", day: 6, focus: "الظهر والخلفية", exercises: [
+  { id: "back-a", name: "خلفي A", english: "Posterior A", day: 6, focus: "الظهر العريض والأرداف", exercises: [
     { id: "lat_pulldown", ar: "سحب علوي", en: "Lat Pulldown", sets: 3, min: 8, max: 12 },
     { id: "glute_bridge", ar: "جسر الأرداف", en: "Glute Bridge", sets: 3, min: 8, max: 12 },
-    { id: "chest_supported_row", ar: "سحب بدعم الصدر", en: "Chest-Supported Row", sets: 2, min: 8, max: 12 },
-    { id: "leg_curl", ar: "ثني الرجل جالس", en: "Seated Leg Curl", sets: 2, min: 10, max: 15 },
+    { id: "chest_supported_row", ar: "سحب بدعم الصدر", en: "Chest-Supported Row", sets: 2, min: 8, max: 12, tip: "قبضة عريضة والكوع للخارج، ليكون الشغل على أعلى ومنتصف الظهر وليس تكرارًا للسحب العلوي." },
+    { id: "leg_curl", ar: "ثني الرجل جالس", en: "Seated Leg Curl", sets: 3, min: 10, max: 15 },
     { id: "reverse_pec", ar: "رفرفة خلفية جهاز", en: "Reverse Pec Deck", sets: 2, min: 12, max: 20 },
     { id: "triceps_pushdown", ar: "تراي كيبل للأسفل", en: "Triceps Pushdown", sets: 2, min: 10, max: 15 },
-    { id: "standing_calf", ar: "رفع السمانة واقف", en: "Standing Calf Raise", sets: 2, min: 10, max: 15 }
+    { id: "standing_calf", ar: "رفع السمانة واقف", en: "Standing Calf Raise", sets: 2, min: 10, max: 15, tip: "انزل ببطء ولمدى مريح. إذا أوجعك الكاحل، استبدله بالسمانة جالس." }
   ] },
   { id: "front-a", name: "أمامي A", english: "Anterior A", day: 0, focus: "الصدر والفخذ الأمامي", exercises: [
     { id: "chest_press", ar: "ضغط صدر", en: "Chest Press", sets: 3, min: 8, max: 12 },
-    { id: "leg_press", ar: "دفع الأرجل", en: "Leg Press", sets: 3, min: 10, max: 15 },
-    { id: "pec_fly", ar: "فراشة الصدر (جهاز)", en: "Pec Fly Machine", sets: 2, min: 10, max: 15 },
-    { id: "leg_extension", ar: "تمديد الفخذ", en: "Leg Extension", sets: 2, min: 10, max: 15 },
-    { id: "lateral_raise", ar: "رفرفة جانبية كيبل", en: "Cable Lateral Raise", sets: 2, min: 12, max: 20 },
+    { id: "leg_press", ar: "دفع الأرجل", en: "Leg Press", sets: 4, min: 10, max: 15 },
+    { id: "pec_fly", ar: "فراشة الصدر (جهاز)", en: "Pec Fly Machine", sets: 3, min: 10, max: 15, tip: "افتح لمدى مريح فقط، ولا ترجع الكوع خلف مستوى الكتف." },
+    { id: "lateral_raise", ar: "رفرفة جانبية كيبل", en: "Cable Lateral Raise", sets: 3, min: 12, max: 20, tip: "لا ترفع فوق مستوى الكتف، وتوقف قبل أي ألم." },
     { id: "biceps_curl", ar: "باي كيبل", en: "Cable Biceps Curl", sets: 2, min: 10, max: 15 },
-    { id: "ab_crunch_machine", ar: "كرنش البطن (جهاز)", en: "Abdominal Crunch Machine", sets: 2, min: 12, max: 15 }
+    { id: "ab_crunch_machine", ar: "كرنش البطن (جهاز)", en: "Abdominal Crunch Machine", sets: 3, min: 12, max: 15 }
   ] },
   { id: "back-b", name: "خلفي B", english: "Posterior B", day: 2, focus: "السحب الجالس والخلفية", exercises: [
     { id: "seated_row", ar: "سحب أمامي جالس ضيّق", en: "Close-Grip Seated Cable Row", sets: 3, min: 8, max: 12 },
     { id: "leg_curl", ar: "ثني الرجل جالس", en: "Seated Leg Curl", sets: 3, min: 10, max: 15 },
     { id: "lat_pulldown", ar: "سحب علوي", en: "Lat Pulldown", sets: 2, min: 8, max: 12 },
-    { id: "back_extension", ar: "تمديد الظهر", en: "Back Extension", sets: 2, min: 10, max: 15 },
-    { id: "reverse_pec", ar: "رفرفة خلفية جهاز", en: "Reverse Pec Deck", sets: 2, min: 12, max: 20 },
-    { id: "triceps_overhead", ar: "تمديد ترايسبس فوق الرأس كيبل", en: "Overhead Cable Triceps Extension", sets: 2, min: 10, max: 15 },
-    { id: "standing_calf", ar: "رفع السمانة واقف", en: "Standing Calf Raise", sets: 2, min: 10, max: 15 }
+    { id: "face_pull", ar: "فيس بول", en: "Face Pull", sets: 3, min: 15, max: 20, tip: "وزن خفيف، واسحب نحو الوجه مع لف اليدين للخارج. الهدف دعم الكتف وليس الوزن." },
+    { id: "back_extension", ar: "تمديد الظهر", en: "Back Extension", sets: 2, min: 10, max: 15, tip: "لأسفل الظهر والأرداف. لا تبالغ بالتقوس للخلف، وتجاوزه إذا كان ظهرك يوجعك." },
+    { id: "triceps_overhead", ar: "تمديد ترايسبس فوق الرأس كيبل", en: "Overhead Cable Triceps Extension", sets: 2, min: 10, max: 15, tip: "إذا أوجعك الكتف بهذه الوضعية، استبدله بالتراي كيبل للأسفل." },
+    { id: "seated_calf", ar: "سمانة جالس", en: "Seated Calf Raise", sets: 2, min: 12, max: 15 }
   ] },
   { id: "front-b", name: "أمامي B", english: "Anterior B", day: 4, focus: "الصدر المائل والفخذ الأمامي", exercises: [
-    { id: "incline_press", ar: "ضغط صدر مائل", en: "Incline Chest Press", sets: 3, min: 8, max: 12 },
-    { id: "leg_press", ar: "دفع الأرجل", en: "Leg Press", sets: 2, min: 10, max: 15 },
-    { id: "chest_press", ar: "ضغط صدر", en: "Chest Press", sets: 2, min: 10, max: 15 },
-    { id: "leg_extension", ar: "تمديد الفخذ", en: "Leg Extension", sets: 2, min: 10, max: 15 },
-    { id: "lateral_raise", ar: "رفرفة جانبية كيبل", en: "Cable Lateral Raise", sets: 2, min: 12, max: 20 },
+    { id: "incline_press", ar: "ضغط صدر مائل", en: "Incline Chest Press", sets: 4, min: 8, max: 12 },
+    { id: "leg_extension", ar: "تمديد الفخذ", en: "Leg Extension", sets: 4, min: 10, max: 15 },
+    { id: "lateral_raise", ar: "رفرفة جانبية كيبل", en: "Cable Lateral Raise", sets: 3, min: 12, max: 20, tip: "لا ترفع فوق مستوى الكتف، وتوقف قبل أي ألم." },
+    { id: "hip_adductor", ar: "ضم الفخذ", en: "Hip Adductor", sets: 2, min: 12, max: 15 },
+    { id: "hip_abductor", ar: "فتح الفخذ", en: "Hip Abductor", sets: 2, min: 12, max: 20 },
     { id: "hammer_curl", ar: "هامر بالحبل", en: "Rope Hammer Curl", sets: 2, min: 10, max: 15 },
-    { id: "ab_crunch_machine", ar: "كرنش البطن (جهاز)", en: "Abdominal Crunch Machine", sets: 2, min: 12, max: 15 }
+    { id: "pallof_press", ar: "ضغط بالوف للكور", en: "Cable Pallof Press", sets: 2, min: 10, max: 12, tip: "10–12 عدة لكل جهة. حافظ على ظهر محايد وتنفس بشكل طبيعي، وسجّل وزن الكيبل." }
   ] }
 ];
 
