@@ -2,7 +2,7 @@ import {defaultProgram, references, weekdays} from './data.js';
 
 const KEY='tamareeni.pwa.v2';
 const clone=x=>JSON.parse(JSON.stringify(x));
-const newState=()=>({version:2,programRevision:6,program:clone(defaultProgram),active:null,history:[],metrics:[],cardio:[],settings:{restSeconds:90,autoRest:true}});
+const newState=()=>({version:2,programRevision:7,program:clone(defaultProgram),active:null,history:[],metrics:[],cardio:[],settings:{restSeconds:90,autoRest:true}});
 const html=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=0)=>Number.isFinite(Number(n))?Number(n).toLocaleString('en-US',{maximumFractionDigits:d}):'0';
 const pad=n=>String(n).padStart(2,'0');
@@ -19,10 +19,10 @@ const alertText=(v)=>toast(v);
 let db;
 try{const saved=JSON.parse(localStorage.getItem(KEY));db=saved?.version===2&&Array.isArray(saved.program)&&Array.isArray(saved.history)?saved:newState();}catch{db=newState();}
 function migrateProgram(state){
-  if ((state.programRevision || 0) < 6) {
+  if ((state.programRevision || 0) < 7) {
     state.previousProgram = clone(state.program);
     state.program = clone(defaultProgram);
-    state.programRevision = 6;
+    state.programRevision = 7;
   }
 }
 migrateProgram(db);
